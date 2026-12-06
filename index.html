@@ -1,6 +1,6 @@
 <!doctype html>
-<!-- V2.68 · 2026-12-06 — 접힌 연결구조의 후보 수에 박동 효과 추가. -->
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="싱글·더블 유성기어의 전진 4단 기구학과 치수를 검증합니다."><title>유성기어 4단 설계 탐색기 V2.68</title><style>
+<!-- V2.69 · 2026-12-06 — 로컬 실행본과 공개본의 후보 수 효과 동기화. -->
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="싱글·더블 유성기어의 전진 4단 기구학과 치수를 검증합니다."><title>유성기어 4단 설계 탐색기 V2.69</title><style>
 :root{font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;color:#172725;background:#edf2ef;--green:#135c4e;--line:#d6e0dc;--muted:#435b55;--white:#fff}
 *{box-sizing:border-box}body{margin:0}header{background:#142d29;color:#fff;border-bottom:4px solid #62b89c}button,input,select{font:inherit}button,summary,select{cursor:pointer}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #b67420;outline-offset:2px}
 .wrap{width:min(1510px,calc(100% - 56px));margin:auto}.hero{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:34px 0 32px}.hero h1{font-size:clamp(1.7rem,4vw,2.65rem);margin:.45rem 0}.hero p{margin:0;color:#d4e7e0}.eyebrow{color:#a7e0cc;font-weight:700;letter-spacing:.04em}.eyebrow span{margin-left:.6rem;color:#fff;font-variant-numeric:tabular-nums}.symbol{border:1px solid #5d887b;padding:1rem 1.45rem;font-size:1.5rem;font-weight:700;font-variant-numeric:tabular-nums;color:#a7e0cc;white-space:nowrap;border-radius:10px}
@@ -1294,12 +1294,12 @@ button.formulaHelp,.gearViewer button.formulaHelp{
   }
 }
 @keyframes hybridCandidateHeartbeat{
-  0%, 24%, 48%, 100% { scale: 1; }
-  12% { scale: 1.16; }
-  36% { scale: 1.08; }
+  0%, 24%, 48%, 100% { transform: scale(1); }
+  12% { transform: scale(1.16); }
+  36% { transform: scale(1.08); }
 }
 </style></head>
-<body><header><div class="wrap hero"><div><div class="eyebrow">변속기 설계 도구 <span>V2.68 · <time datetime="2026-12-06">2026-12-06</time> 업데이트</span></div><h1>유성기어 4단 설계 탐색기</h1><p>PG별 피니언 형식과 체결 조합을 선택해 후단 포함 최종비를 비교합니다.</p><nav class="heroJumps" aria-label="탐색 화면 바로가기"><a href="#config">탐색 조건</a><a href="#layoutWorkspace" id="jumpLayoutWorkspace">레이아웃 후보</a><button type="button" class="outline" id="openGlossary" aria-haspopup="dialog">용어 찾기</button></nav></div><button type="button" class="themeToggle" id="themeToggle" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 15.5A8.6 8.6 0 0 1 8.5 4 8.8 8.8 0 1 0 20 15.5Z"/></svg><span>다크 모드</span></button></div></header>
+<body><header><div class="wrap hero"><div><div class="eyebrow">변속기 설계 도구 <span>V2.69 · <time datetime="2026-12-06">2026-12-06</time> 업데이트</span></div><h1>유성기어 4단 설계 탐색기</h1><p>PG별 피니언 형식과 체결 조합을 선택해 후단 포함 최종비를 비교합니다.</p><nav class="heroJumps" aria-label="탐색 화면 바로가기"><a href="#config">탐색 조건</a><a href="#layoutWorkspace" id="jumpLayoutWorkspace">레이아웃 후보</a><button type="button" class="outline" id="openGlossary" aria-haspopup="dialog">용어 찾기</button></nav></div><button type="button" class="themeToggle" id="themeToggle" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 15.5A8.6 8.6 0 0 1 8.5 4 8.8 8.8 0 1 0 20 15.5Z"/></svg><span>다크 모드</span></button></div></header>
 <main class="wrap workspace">
 <aside><form id="config" class="panel"><div class="panelHead"><h2>탐색 조건</h2><button type="button" id="reset" class="subtle">초기화</button></div><fieldset class="presetPanel"><legend>설계 프리셋</legend><div class="presetPicker"><label>저장된 조건<select id="presetChoice"></select></label><button type="button" class="outline" id="presetApply">프리셋 적용</button></div>
 <p id="presetSummary" class="presetSummary"></p><p id="presetNote" class="small presetNote"></p><details class="presetDetails"><summary>조건 전체 보기</summary><dl id="presetValues" class="presetValues"></dl></details>
