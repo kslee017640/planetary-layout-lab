@@ -1288,6 +1288,18 @@ button.formulaHelp,.gearViewer button.formulaHelp{
 .hybridGroupConnections,.hybridGroupRepresentative{grid-column:1/-1;margin:0;overflow-wrap:anywhere}
 .hybridGroupBody{padding:.8rem;border-top:1px solid var(--lab-border);min-width:0}
 .hybridGroupTotal{margin:.5rem 0;font-weight:700}
+@media (prefers-reduced-motion: no-preference){
+  .hybridGroup:not([open]) > summary .hybridGroupTitle,
+  .hybridGroup[open] .candidate[data-hybrid-row]{
+    animation: hybridCandidateHeartbeat 1.8s ease-in-out 4;
+    transform-origin: left center;
+  }
+}
+@keyframes hybridCandidateHeartbeat{
+  0%, 24%, 48%, 100% { scale: 1; }
+  12% { scale: 1.08; }
+  36% { scale: 1.04; }
+}
 </style></head>
 <body><header><div class="wrap hero"><div><div class="eyebrow">변속기 설계 도구 <span>V2.67 · <time datetime="2026-11-28">2026-11-28</time> 생성</span></div><h1>유성기어 4단 설계 탐색기</h1><p>PG별 피니언 형식과 체결 조합을 선택해 후단 포함 최종비를 비교합니다.</p><nav class="heroJumps" aria-label="탐색 화면 바로가기"><a href="#config">탐색 조건</a><a href="#layoutWorkspace" id="jumpLayoutWorkspace">레이아웃 후보</a><button type="button" class="outline" id="openGlossary" aria-haspopup="dialog">용어 찾기</button></nav></div><button type="button" class="themeToggle" id="themeToggle" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 15.5A8.6 8.6 0 0 1 8.5 4 8.8 8.8 0 1 0 20 15.5Z"/></svg><span>다크 모드</span></button></div></header>
 <main class="wrap workspace">
